@@ -38,11 +38,11 @@ def compute_ae_signals(
         results.append(AESignalResult(
             ae_term=row.ae_term,
             report_count=a,
-            prr=round(float(prr), 3) if prr else None,
-            ror=round(float(ror), 3) if ror else None,
+            prr=round(float(prr), 3) if prr is not None else None,
+            ror=round(float(ror), 3) if ror is not None else None,
             ror_ci_low=ror_ci_low,
             ror_ci_high=ror_ci_high,
-            is_signal=bool(prr and prr >= 2.0 and a >= min_reports),
+            is_signal=bool(prr is not None and prr >= 2.0 and a >= min_reports),
         ))
 
     results.sort(key=lambda x: (x.is_signal, x.ror or 0), reverse=True)

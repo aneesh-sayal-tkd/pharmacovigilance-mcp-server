@@ -6,14 +6,7 @@ from starlette.responses import JSONResponse
 from models.schemas import ContingencyRow
 from tools.ae_signals import compute_ae_signals
 
-mcp = FastMCP(
-    name="pharma-analytics",
-    description=(
-        "Pharmacovigilance signal detection. "
-        "Agent fetches contingency data from Cortex Analyst / FAERS "
-        "and passes it here for PRR/ROR computation."
-    ),
-)
+mcp = FastMCP(name="pharma-analytics")
 
 
 # ── Health endpoint ────────────────────────────────────────────────────────────

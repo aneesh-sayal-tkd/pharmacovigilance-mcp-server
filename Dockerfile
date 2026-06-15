@@ -9,6 +9,8 @@ COPY server.py .
 COPY tools/ tools/
 COPY models/ models/
 
+ENV PYTHONPATH=/app
+
 EXPOSE 8000
 
 CMD ["python", "server.py"]
